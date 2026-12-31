@@ -4,7 +4,7 @@ import NextLink from 'next/link';
 import { motion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { fadeInUp, revealUp, staggerContainer, hoverLift } from './animations';
-import HeroFeed from './HeroFeed';
+import HeroProduct from './HeroProduct';
 import { Button } from '@/components/ui/button';
 
 function Dot() {
@@ -13,7 +13,7 @@ function Dot() {
 
 export default function HeroSection() {
   return (
-    <section className="relative pt-36 pb-20 md:pt-44 md:pb-24">
+    <section className="relative overflow-hidden pt-36 pb-20 md:pt-44 md:pb-24">
       <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-16 px-6 lg:grid-cols-12 lg:gap-8 lg:px-10">
         <motion.div
           variants={staggerContainer}
@@ -21,17 +21,6 @@ export default function HeroSection() {
           animate="visible"
           className="flex flex-col items-start gap-7 lg:col-span-6"
         >
-          <motion.div
-            variants={fadeInUp}
-            className="text-primary inline-flex items-center gap-2.5 rounded-full border border-[rgba(34,197,94,0.35)] bg-[rgba(34,197,94,0.08)] py-1.5 pr-3 pl-2 font-mono text-xs"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="bg-primary/60 animate-sentry-ping absolute inline-flex h-full w-full rounded-full" />
-              <span className="bg-primary relative inline-flex h-2 w-2 rounded-full" />
-            </span>
-            Official X filtered stream · live
-          </motion.div>
-
           <h1 className="font-display text-[44px] leading-[0.98] font-semibold tracking-[-0.035em] md:text-[64px] lg:text-[72px]">
             <motion.span variants={revealUp} className="block">
               Get the tweet
@@ -84,9 +73,9 @@ export default function HeroSection() {
           animate={{ opacity: 1, y: 0, rotateX: 0 }}
           transition={{ duration: 0.9, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
           style={{ perspective: 1200 }}
-          className="relative w-full lg:col-span-6"
+          className="relative -mb-20 w-full md:-mb-24 lg:col-span-6"
         >
-          <HeroFeed />
+          <HeroProduct />
         </motion.div>
       </div>
     </section>
